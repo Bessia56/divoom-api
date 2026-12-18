@@ -67,6 +67,28 @@ class DisplayLayout {
   find(key) {
     return this.elements.find((element) => element.key === key);
   }
+
+
+  /**
+   * Удаляет элемент из макета по его уникальному ключу.
+   *
+   * @param {string} key - уникальный ключ удаляемого элемента
+   * @returns {boolean} true, если элемент найден и удалён,
+   *                    false, если элемент не найден
+   */
+  remove(key) {
+    const index = this.elements.findIndex(
+      (element) => element.key === key,
+    );
+
+    if (index === -1) {
+      return false;
+    }
+
+    this.elements.splice(index, 1);
+
+    return true;
+  }
 }
 
 module.exports = DisplayLayout;
