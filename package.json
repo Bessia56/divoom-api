@@ -1,6 +1,6 @@
 {
   "name": "divoom-api",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Node.js library for interacting with Divoom Times Frame through its local API",
   "main": "src/index.js",
   "license": "MIT",
