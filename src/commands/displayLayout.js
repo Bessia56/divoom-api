@@ -50,6 +50,20 @@ class DisplayLayout {
     const displayList = this.elements.map((element, index) =>
       convertDisplayElement(element, index + 1),
     );
+    displayList.push({
+      ID: 999,
+      Type: 'Year',
+      StartX: -10,
+      StartY: -10,
+      Width: 1,
+      Height: 1,
+      Align: 0,
+      FontSize: 1,
+      FontID: 52,
+      FontColor: '#000000',
+      BgColor: '#000000',
+    });
+    
     return this.client.sendCommand({
       Command: 'Device/EnterCustomControlMode',
       BackgroudImageAddr: this.backgroundUrl,
@@ -68,7 +82,6 @@ class DisplayLayout {
     return this.elements.find((element) => element.key === key);
   }
 
-
   /**
    * Удаляет элемент из макета по его уникальному ключу.
    *
@@ -77,9 +90,7 @@ class DisplayLayout {
    *                    false, если элемент не найден
    */
   remove(key) {
-    const index = this.elements.findIndex(
-      (element) => element.key === key,
-    );
+    const index = this.elements.findIndex((element) => element.key === key);
 
     if (index === -1) {
       return false;
