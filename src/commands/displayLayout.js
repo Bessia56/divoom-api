@@ -12,6 +12,7 @@ class DisplayLayout {
     this.client = client;
     this.backgroundUrl = backgroundUrl;
     this.elements = [];
+    this.toggle = false;
   }
 
   /**
@@ -50,20 +51,30 @@ class DisplayLayout {
     const displayList = this.elements.map((element, index) =>
       convertDisplayElement(element, index + 1),
     );
-    displayList.push({
-      ID: 999,
-      Type: 'Year',
-      StartX: -10,
-      StartY: -10,
-      Width: 1,
-      Height: 1,
-      Align: 0,
-      FontSize: 1,
-      FontID: 52,
-      FontColor: '#000000',
-      BgColor: '#000000',
-    });
-    
+    this.toggle = !this.toggle;
+
+if (this.toggle) {
+  displayList.push({
+    ID: 999,
+    Type: 'Year',
+    StartX: -10,
+    StartY: -10,
+    Width: 1,
+    Height: 1,
+    Align: 0,
+    FontSize: 1,
+    FontID: 52,
+    FontColor: '#000000',
+    BgColor: '#000000',
+  });
+} else {
+  const index = displayList.findIndex((item) => item.ID === 999);
+
+  if (index !== -1) {
+    displayList.splice(index, 1);
+  }
+}
+  
     return this.client.sendCommand({
       Command: 'Device/EnterCustomControlMode',
       BackgroudImageAddr: this.backgroundUrl,
